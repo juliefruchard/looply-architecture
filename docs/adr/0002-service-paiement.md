@@ -2,90 +2,79 @@
 
 - **Produit** : Looply
 - **Type** : Applicatif
-- **Statut** : Proposée
-- **Date du statut** : 2026-11-27
+- **Statut** : À valider
+- **Date du statut** : 2026-12-11
 - **Auteurs** : Vic (Sécurité) + Timothé (Tech Lead)
 
 ## 1. Contexte
 
-Looply est une marketplace entre particuliers : l'acheteur paie en ligne, le vendeur est payé après la vente, et Looply peut prélever une commission. Le paiement passe donc par un tiers (Looply) qui encaisse puis reverse l'argent.
+Looply met en relation acheteurs et vendeurs : l'acheteur paie en ligne, le vendeur est payé après la vente et Looply peut prélever une commission.
 
 ### Contraintes
 
-- **Réglementaires** : conformité **PSD2** (authentification forte du payeur, 3D Secure) ; encaisser pour le compte de tiers impose un statut réglementé ou un prestataire agréé ; vérification d'identité des vendeurs (**KYC**) et lutte anti-blanchiment
-- **Sécurité** : aucune donnée de carte ne doit être stockée par Looply (norme **PCI-DSS**)
-- **Charge** : supporter des **pics de trafic ×10** sans échec de paiement
-- **Équipe** : 2 développeurs aujourd'hui, 6 à 1 an, sans expertise interne du paiement
-- **Budget** : limité ; coût à comparer entre frais par transaction et coût de développement / maintenance
-
-### Horizons concernés
-
-- **1 an** : paiement fiable et conforme pour la montée en charge
-- **3 ans** : le paiement doit pouvoir devenir un service à part dans l'architecture microservices
+- PSD2, authentification forte et 3D Secure selon le pays.
+- Encaissement pour compte de tiers soumis à des obligations réglementaires.
+- KYC des vendeurs et lutte contre le blanchiment selon les obligations du prestataire.
+- Aucune donnée de carte stockée par Looply.
+- Pics ×10, équipe limitée et budget à contrôler.
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | … |
-| Architecte / Infra | Émilie | … |
-| Sécurité / Conformité | Vic | … |
-| Produit / Business | Julie | … |
+| Rôle | Personne | Intérêt |
+| --- | --- | --- |
+| Tech Lead | Timothé | Fiabilité, webhooks et rapprochement |
+| Architecte / Infra | Émilie | Disponibilité et montée en charge |
+| Sécurité / Conformité | Vic | Conformité, données et responsabilités |
+| Produit / Business | Julie | Frais, délais et parcours vendeur |
 
 ## 3. Énoncé du problème
 
-Faut-il construire le paiement nous-mêmes ou le déléguer à un prestataire, en restant conforme (PSD2, KYC, PCI-DSS) et capable d'absorber les pics ×10 ?
+Faut-il construire le paiement ou déléguer les flux réglementés à un prestataire sans exposer Looply à des risques disproportionnés ?
 
 ## 4. Facteurs de décision
 
-- Sécurité / conformité (PSD2, KYC, PCI-DSS) : …
-- Scalabilité (pics ×10) : …
-- Fiabilité : …
-- Évolution métier (commission, reversement aux vendeurs) : …
-- Maintenabilité (équipe de 6 devs) : …
-- Coût (frais par transaction vs développement) : …
-- Délai de mise en place : …
+Conformité · sécurité · scalabilité · fiabilité · évolution métier · maintenabilité · coût · délai.
 
 ## 5. Options envisagées
 
-### Option 1 — Garder le paiement dans le monolithe
+### Option 1 — Paiement dans le monolithe
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : gérer les flux, reversements et litiges dans Looply.
+- ✅ Avantages : contrôle maximal du parcours.
+- ❌ Inconvénients : obligations réglementaires, sécurité, KYC, rapprochement et coûts élevés.
 
-### Option 2 — Déléguer à un prestataire (Stripe Connect, Mangopay)
+### Option 2 — Prestataire marketplace
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : utiliser Stripe Connect, Mangopay, PayPal ou une solution comparable après vérification contractuelle.
+- ✅ Avantages : expertise spécialisée, KYC/paiement/reversement disponibles selon l'offre et le pays.
+- ❌ Inconvénients : frais variables, dépendance fournisseur et intégration à maintenir.
 
-### Option 3 — Service de paiement interne dédié
+### Option 3 — Service interne dédié
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : isoler le paiement dans un service.
+- ✅ Avantages : frontière technique claire.
+- ❌ Inconvénients : ne résout pas les obligations réglementaires ni les données de carte, coût d'exploitation élevé.
 
 ### Comparatif
 
-| Facteur | Option 1 | Option 2 | Option 3 |
-| ------- | -------- | -------- | -------- |
-| Sécurité / conformité | | | |
-| Scalabilité | | | |
-| Fiabilité | | | |
-| Évolution métier | | | |
-| Maintenabilité | | | |
-| Coût | | | |
-| Délai | | | |
+| Facteur | Monolithe | Prestataire | Service interne |
+| --- | --- | --- | --- |
+| Conformité | À construire | Meilleure répartition contractuelle | À construire malgré le service |
+| Scalabilité | À mesurer | Gérée par le prestataire | À construire |
+| Fiabilité | À superviser | SLA spécialisé | À superviser |
+| Maintenabilité | Couplée | Interface stable | Complexe |
+| Coût | Développement élevé | Frais par transaction | Développement + infrastructure |
+| Délai | Long | Court à moyen | Long |
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que…
+**Option retenue : déléguer à un prestataire marketplace adapté aux pays desservis.**
 
-- ✅ Impacts positifs : …
-- ❌ Impacts négatifs / risques : …
-- Condition de réexamen : …
+- ✅ Impacts positifs : charge réglementaire externalisée, mise en œuvre plus rapide, expertise spécialisée.
+- ❌ Impacts négatifs / risques : frais variables, disponibilité fournisseur, litiges et responsabilités résiduelles.
+- Mise en œuvre : port métier, webhook signé, traitement idempotent, journalisation sans secret ni carte, rapprochement périodique.
+- Condition de réexamen : coût hors budget, incidents récurrents, couverture insuffisante ou changement réglementaire.
 
 ## Liens
 
-- ADR liés : 0001 (stack), 0003 (infrastructure), 0006 (données personnelles / sécurité)
+- ADR liés : [0001 — Stack](0001-stack-technique.md), [0003 — Infrastructure](0003-infrastructure-kubernetes.md), [0006 — Sécurité](0006-donnees-personnelles-securite.md)

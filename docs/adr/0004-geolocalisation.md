@@ -2,77 +2,74 @@
 
 - **Produit** : Looply
 - **Type** : Fonctionnel
-- **Statut** : Proposée
-- **Date du statut** : 2026-11-27
+- **Statut** : À valider
+- **Date du statut** : 2026-12-11
 - **Auteurs** : Timothé (Tech Lead), Julie (Produit / Business)
 
 ## 1. Contexte
 
-- Situation actuelle : …
-- Contraintes : …
-- Horizons concernés : 1 an … / 3 ans …
+Looply doit proposer une recherche par distance sans exposer les adresses exactes des particuliers. Les coordonnées précises sont des données sensibles et doivent rester sous contrôle serveur.
+
+- Situation actuelle : Firebase/Firestore.
+- Contraintes : pics ×10, coûts de lecture, confidentialité et pertinence.
+- Horizons : geohash au démarrage, base dédiée ou prestataire si les mesures le justifient.
 
 ## 2. Parties prenantes
 
-| Rôle | Personne | Intérêt dans la décision |
-| ---- | -------- | ------------------------ |
-| Tech Lead | Timothé | … |
-| Architecte / Infra | Émilie | … |
-| Sécurité / Conformité | Vic | … |
-| Produit / Business | Julie | … |
+| Rôle | Personne | Intérêt |
+| --- | --- | --- |
+| Tech Lead | Timothé | Recherche et intégration |
+| Architecte / Infra | Émilie | Latence, coûts et quotas |
+| Sécurité / Conformité | Vic | Confidentialité des positions |
+| Produit / Business | Julie | Rayons et expérience utilisateur |
 
 ## 3. Énoncé du problème
 
-Comment proposer une mise en relation géolocalisée entre particuliers (recherche par distance), sans exposer leur adresse exacte ?
+Comment rechercher des annonces autour d'une position sans révéler l'adresse exacte ?
 
 ## 4. Facteurs de décision
 
-- Scalabilité (pics ×10) : …
-- Fiabilité : …
-- Sécurité : …
-- Évolution métier : …
-- Maintenabilité (équipe de 6 devs) : …
-- Coût : …
+Précision · confidentialité · scalabilité · latence · coût · maintenabilité.
 
 ## 5. Options envisagées
 
-### Option 1 — Requêtes géographiques dans Firestore (geohash)
+### Option 1 — Geohash Firestore
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : stocker une position approximée avec geohash et filtrer les candidats côté serveur.
+- ✅ Avantages : pas de nouvelle infrastructure, mise en œuvre rapide.
+- ❌ Inconvénients : lectures variables, faux candidats et filtrage supplémentaire.
 
-### Option 2 — Base dédiée avec index géospatial (PostGIS, Elasticsearch / Algolia)
+### Option 2 — Base géospatiale dédiée
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : PostgreSQL/PostGIS ou Elasticsearch/Algolia.
+- ✅ Avantages : requêtes précises et filtres riches.
+- ❌ Inconvénients : nouveau composant, migration, sauvegarde et coût.
 
-### Option 3 — API externe (Google Maps / Mapbox) pour le géocodage + recherche maison
+### Option 3 — API externe
 
-- Description : …
-- ✅ Avantages : …
-- ❌ Inconvénients : …
+- Description : géocodage/cartographie avec Google Maps ou Mapbox.
+- ✅ Avantages : données cartographiques spécialisées.
+- ❌ Inconvénients : quotas, frais et sous-traitance à encadrer.
 
 ### Comparatif
 
-| Facteur | Option 1 | Option 2 | Option 3 |
-| ------- | -------- | -------- | -------- |
-| Scalabilité | | | |
-| Fiabilité | | | |
-| Sécurité | | | |
-| Évolution métier | | | |
-| Maintenabilité | | | |
-| Coût | | | |
+| Facteur | Geohash | Base géospatiale | API externe |
+| --- | --- | --- | --- |
+| Précision | Moyenne | Forte | Forte |
+| Scalabilité | À mesurer | Bonne | Bonne |
+| Sécurité | Contrôle Looply | Contrôle Looply | Sous-traitance |
+| Coût | Faible au départ | Modéré | Variable |
+| Maintenabilité | Simple | Expertise SQL/moteur | Dépendance externe |
 
 ## 6. Décision prise et impacts
 
-**Option retenue :** Option X, parce que…
+**Option retenue : geohash Firestore au démarrage.**
 
-- ✅ Impacts positifs : …
-- ❌ Impacts négatifs / risques : …
-- Condition de réexamen : …
+- ✅ Impacts positifs : faible coût initial, réversibilité et continuité avec Firebase.
+- ❌ Impacts négatifs / risques : précision limitée, lectures à surveiller.
+- Mesures : zone ou distance arrondie côté public, adresse exacte jamais renvoyée.
+- Condition de réexamen : latence/coût hors objectif après optimisation ou besoin de requêtes géospatiales plus riches.
 
 ## Liens
 
-- ADR liés : 0001 (stack), 0006 (données personnelles)
+- ADR liés : [0001 — Stack](0001-stack-technique.md), [0006 — Sécurité](0006-donnees-personnelles-securite.md)

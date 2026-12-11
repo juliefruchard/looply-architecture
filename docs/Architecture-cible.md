@@ -1,86 +1,54 @@
-# 6 mois
+# Architecture cible
 
-## Architecture Monolith Next.js + Firebase
+## Synthèse
 
-- Front + back dans un seul projet Next.js (API routes / Server Actions)
+| Horizon | Architecture | Équipe | Budget mensuel indicatif |
+| --- | --- | --- | --- |
+| 6 mois — réalisé | Monolithe Next.js + Firebase | 2 développeurs, 1 designer | 9 000 € |
+| 1 an | Modulith Next.js + services managés | 5 développeurs, 1 Lead Developer, 1 designer | 14 100 € avec loyer |
+| 3 ans | Microservices possibles pour les domaines autonomes | 12 développeurs, 1 Lead Developer, 1 Lead Tech, 2 designers, 1 PO, 1 Scrum Master, 1 testeur | 34 900 € avec loyer |
 
-- Rendu par type de page :
-  - SSG/ISR : pages statique (accueil, catégories, pages légales)
-  - SSR : pages dynamiques (compte, panier, messagerie)
-  - ISR + CDN : fiches annonces/produits (cache, revalidation à la modification)
+## 6 mois — réalisé
 
-- Firebase : Auth, Firestore, Storage (photos), Cloud Functions (événementiel :
-  notifications, emails, modération)
+- Monolithe Next.js + Firebase.
+- SSG/ISR pour les pages stables.
+- ISR + CDN pour les fiches annonces.
+- SSR pour les pages privées.
+- Équipe : 2 développeurs, 1 designer.
+- Salaire brut : 3 000 € par personne.
+- Loyer : aucun.
+- Outils : frais de paiement et d'hébergement.
 
-## Equipe
+## 1 an
 
-2 développeur,
-1 designer
+- Modulith organisé par domaines métier.
+- Ports/adaptateurs pour Firebase, paiement, géolocalisation et notifications.
+- Hébergement évolutif selon le nombre d'utilisateurs.
+- Équipe : 5 développeurs, 1 Lead Developer, 1 designer.
+- Salaire brut mensuel : 1 800 € par personne.
+- Masse salariale : 12 600 €.
+- Loyer : 1 500 €.
+- Total indicatif hors outils : 14 100 € par mois.
 
-## Budget
+### Déclencheurs d'extraction
 
-Salaire : 3000€ brute/personnes
+| Signal | Réponse |
+| --- | --- |
+| Latence p95 > 500 ms pendant 15 minutes ou erreurs serveur > 1 % | Optimiser requêtes, index, cache et capacité |
+| Deux incidents majeurs liés au même domaine sur un trimestre | Étudier une isolation plus forte |
+| Quota ou coût > 70 % avant la fin du cycle | Ajuster capacité, index, lectures ou cache |
+| Besoin de mise à l'échelle indépendante démontré | Extraire le domaine concerné derrière une interface stable |
 
-Loyer : Aucun
+## 3 ans
 
-Matériel : Aucun
+- Tente une architecture distribuée uniquement si les besoins justifient les coûts.
+- Services possibles : paiement, annonces/recherche, profils/notifications.
+- Kubernetes possible après preuve de capacité opérationnelle.
+- Équipe : 12 développeurs, 1 Lead Developer, 1 Lead Tech, 2 designers, 1 PO, 1 Scrum Master, 1 testeur.
+- Masse salariale : 34 200 €.
+- Loyer : 700 €.
+- Total indicatif hors outils : 34 900 € par mois.
 
-Outil :
-Frais paiement
-Frais d'hebergement
+## Hypothèses budgétaires
 
-///
-
-# 1 an
-
-## Architecture
-
-Modulith
-
-## Equipe
-
-5 développeur,
-1 Lead developer
-1 Designer
-
-## Budget
-
-Salaire : 1800€/personnes
-
-Loyer : 1500€ Open space
-
-Matériel : Pc entreprise
-
-Outil :
-Gestion d'hebergement : Changement d'abonnement en fonction du nombre d'utilisateur
-
-///
-
-# 3 an
-
-## Architecture
-
-Microservice + Détail service, gateway, back, front
-
-## Equipe
-
-12 Développeur,
-2 Designer
-1 Lead Dev
-1 Lead Tech
-1 PO (Support)
-1 Scrum Master
-1 Testeur
-
-## Budget
-
-Salaire : 1800€/personnes
-
-Loyer : 700€ Open space
-
-Matériel : Pc entreprise
-
-Accessoire : périphériques sur demande
-
-Outil :
-Gestion d'hebergement : Changement d'abonnement en fonction du nombre d'utilisateur
+Les montants sont des estimations mensuelles à partir des salaires bruts fournis. Ils excluent les charges employeur, les frais variables d'hébergement/paiement, les licences et le recrutement.

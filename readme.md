@@ -84,16 +84,16 @@ Performance · Compétences · Coût global · Support · Disponibilité · Fiab
 
 | Livrable | Fichier | Statut |
 | -------- | ------- | ------ |
-| ADR global (contexte, options, décision finale) | `docs/adr.md` | 🟡 En cours — options 2 et 3 à compléter, décision à rédiger |
-| Architecture cible 6 mois / 1 an / 3 ans | `docs/Architecture-cible.md` | 🟡 En cours — budgets, déclencheurs et cible 3 ans à finaliser |
-| ADR-0001 — Choix de la stack technique | `docs/adr/0001-stack-technique.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0002 — Service de paiement | `docs/adr/0002-service-paiement.md` | 🟡 Contexte rédigé — parties prenantes, options et décision à compléter |
-| ADR-0003 — Infrastructure / Kubernetes | `docs/adr/0003-infrastructure-kubernetes.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0004 — Géolocalisation | `docs/adr/0004-geolocalisation.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0005 — Architecture hexagonale | `docs/adr/0005-architecture-hexagonale.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0006 — Données personnelles, sécurité, RGPD | `docs/adr/0006-donnees-personnelles-securite.md` | 🟡 Gabarit posé — à compléter |
-| ADR-0007 — Stratégie de rendu | `docs/adr/0007-strategie-de-rendu.md` | 🟡 Gabarit posé — à compléter |
-| Restitution finale | — | ⚪ Séance 6 |
+| ADR global (contexte, options, décision finale) | `docs/adr.md` | 🟢 Terminé — à valider collectivement |
+| Architecture cible 6 mois / 1 an / 3 ans | `docs/Architecture-cible.md` | 🟢 Terminé |
+| ADR-0001 — Choix de la stack technique | `docs/adr/0001-stack-technique.md` | 🟢 Terminé — à valider |
+| ADR-0002 — Service de paiement | `docs/adr/0002-service-paiement.md` | 🟢 Terminé — à valider |
+| ADR-0003 — Infrastructure / Kubernetes | `docs/adr/0003-infrastructure-kubernetes.md` | 🟢 Terminé — à valider |
+| ADR-0004 — Géolocalisation | `docs/adr/0004-geolocalisation.md` | 🟢 Terminé — à valider |
+| ADR-0005 — Architecture hexagonale | `docs/adr/0005-architecture-hexagonale.md` | 🟢 Terminé — à valider |
+| ADR-0006 — Données personnelles, sécurité, RGPD | `docs/adr/0006-donnees-personnelles-securite.md` | 🟢 Terminé — à valider |
+| ADR-0007 — Stratégie de rendu | `docs/adr/0007-strategie-de-rendu.md` | 🟢 Terminé — à valider |
+| Restitution finale | — | 🟡 À préparer pour la séance 6 |
 
 Légende : 🔴 à faire · 🟡 en cours · 🟢 terminé · ⚪ non démarré
 
@@ -246,17 +246,17 @@ Critères de choix : performance, coût, sécurité, scalabilité, compétences,
 
 ## 10. Checklist de restitution
 
-- [ ] `docs/adr.md` complet : options 1 à 3 détaillées et **décision finale** renseignée
-- [ ] Un ADR rédigé et statué pour **chaque élément** du registre (§ 5)
-- [ ] `0001-stack-technique.md` complété
-- [ ] `0002-service-paiement.md` complété (option retenue, impacts, réexamen)
+- [x] `docs/adr.md` complet : options 1 à 3 détaillées et **décision finale** renseignée
+- [x] Un ADR rédigé et statué pour **chaque élément** du registre (§ 5)
+- [x] `0001-stack-technique.md` complété
+- [x] `0002-service-paiement.md` complété (option retenue, impacts, réexamen)
 - [x] ADR infrastructure / Kubernetes créé
-- [ ] `0003-infrastructure-kubernetes.md` complété
-- [ ] ADR 0004 à 0007 complétés (géolocalisation, hexagonale, données / RGPD, rendu)
-- [ ] `Architecture-cible.md` finalisé : budgets, organisation et salaires cohérents sur les 3 horizons
-- [ ] Conditions de déclenchement des extractions et renforts à 1 an documentées
-- [ ] Cohérence entre l'architecture actuelle et la cible 3 ans justifiée
-- [ ] Les 5 axes d'analyse couverts : **scalabilité** (pics ×10), **fiabilité**, **sécurité**, **évolution métier** (paiement), **maintenabilité** (équipe de 6 devs)
-- [ ] Registre des ADR à jour et liens entre fichiers vérifiés
-- [ ] Orthographe relue (ex. « Kubernetes », « PayPal »)
+- [x] `0003-infrastructure-kubernetes.md` complété
+- [x] ADR 0004 à 0007 complétés (géolocalisation, hexagonale, données / RGPD, rendu)
+- [x] `Architecture-cible.md` finalisé : budgets, organisation et salaires cohérents sur les 3 horizons
+- [x] Conditions de déclenchement des extractions et renforts à 1 an documentées
+- [x] Cohérence entre l'architecture actuelle et la cible 3 ans justifiée
+- [x] Les 5 axes d'analyse couverts : **scalabilité** (pics ×10), **fiabilité**, **sécurité**, **évolution métier** (paiement), **maintenabilité** (équipe de 6 devs)
+- [x] Registre des ADR à jour et liens entre fichiers vérifiés
+- [x] Orthographe relue (ex. « Kubernetes », « PayPal »)
 - [ ] Support de restitution préparé pour la séance 6

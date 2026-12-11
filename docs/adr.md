@@ -1,60 +1,94 @@
-# ADR — Architecture du projet
+# ADR — Architecture du projet Looply
 
 ## 1. Informations générales
 
 - **Nom du projet :** Looply
-- **Auteurs :** Julie, Emilie, Timothé, Vic
-- **Date :** 23/10/2026
-- **Statut :** En cours
+- **Auteurs :** Julie, Émilie, Timothé, Vic
+- **Date :** 2026-12-11
+- **Statut :** À valider
 
 ## 2. Contexte et objectifs
 
-### 2.1 Présentation du projet
+Looply est une marketplace de seconde main mettant en relation des particuliers pour des vêtements et objets déco. Le produit comprend les profils, les annonces, les disponibilités, la recherche géolocalisée et le paiement en ligne.
 
-Une application marketplace qui connecte des particuliers autour de vêtements et d'objets déco de seconde main avec une mise en relation géolocalisée + paiement en ligne.
+### Contraintes
 
-### 2.2 Besoins et contraintes
+- Projet initial construit en no-code / low-code avec Next.js + Firebase.
+- Pics de trafic pouvant atteindre dix fois le trafic habituel.
+- Ressources limitées et priorisation des tâches nécessaire.
+- Conformité PSD2 pour le paiement.
+- Équipe passant de 2 à 6 développeurs puis à une équipe élargie.
 
-- Géolocalisation, Paiement en ligne, Gestion profil, Gestion recherche, Gestion des annonces, Gestion des disponibilités
+### Facteurs de décision
 
-- Contrainte de temps ou de ressources :
+Performance · Compétences · Coût global · Support · Disponibilité · Fiabilité · Sécurité · Scalabilité · Maintenabilité.
 
-  projet construit par un non-tech via du no-code/low-code
-  Pics de trafic x10
-  Priorisation des tâches
+## 3. Options considérées
 
-- 6 mois :
-  2 développeur, 1 designer
+### Option 1 — Conserver Next.js + Firebase
 
-  Budget [
-  Salaire :
-  Loyer :
-  ]
+Conserver le monolithe actuel, les fonctions gérées et la structure existante.
 
-- 1 ans :
-  6 développeur, 1 designer
+**Avantages :** coût de changement faible, mise en œuvre rapide, faible charge opérationnelle initiale.
 
-- 3 ans :
+**Inconvénients :** couplage croissant, limites Firebase à mesurer, coordination accrue quand l'équipe grandit.
 
-### 2.3 Décision drivers
+### Option 2 — Évoluer vers un modulith
 
-- Performance
-- Compétences
-- Coût en général
-- Support
-- Disponibilité
-- Fiabilitié
-- Sécurité
-- Scalabilité
+Conserver un déploiement Next.js commun, mais isoler les domaines métier et les dépendances externes derrière des ports/adaptateurs.
 
-## 2.4 Options considérées
+**Avantages :** meilleur découpage, tests plus simples et préparation à des extractions ciblées.
 
-Choix 1 : Stack actuelle : Next.js + Firebase
+**Inconvénients :** discipline d'équipe nécessaire, déploiement toujours commun, tests d'architecture indispensables.
 
-Choix 2 : Kubernetest via des pods pour gérer les pics d'utilisateur et avoir un dashboard sur les stats en directs de l'application
+### Option 3 — Passer aux microservices
 
-Choix 3 : Stripe ou Paypale pour ne pas à avoir la partie paiement à construire et à le gérer
+Séparer les domaines en services, données et déploiements indépendants dès trois ans.
 
-## 2.5 Décision
+**Avantages :** mise à l'échelle et livraison autonomes.
 
-Choix final :
+**Inconvénients :** observabilité, réseau, cohérence des données, sécurité et coûts opérationnels plus élevés.
+
+### Comparatif
+
+| Critère | Monolithe | Modulith | Microservices |
+| --- | --- | --- | --- |
+| Scalabilité | Bonne si Firebase et les quotas conviennent | Bonne au départ, mise à l'échelle ciblée possible | Forte si les services sont autonomes |
+| Fiabilité | Simplicité initiale | Frontières réduisant les régressions | Isolation possible, dépendances distribuées |
+| Sécurité | Contrôles centralisés | Contrôles par domaine | Isolation fine, surface élargie |
+| Maintenabilité | Diminue avec le couplage | Adaptée à une équipe de six développeurs | Exige des équipes propriétaires |
+| Coût | Faible à modéré | Modéré | Élevé |
+| Évolution métier | Rapide au départ | Progressive et réversible | Forte autonomie |
+
+## 4. Décision proposée
+
+Adopter **l'option 2 — le modulith** à un an. Conserver Next.js + Firebase au démarrage, organiser les domaines par fonctionnalités, isoler les dépendances externes et déléguer le paiement à un prestataire marketplace agréé.
+
+Ne pas introduire Kubernetes ou des microservices pour anticiper les pics. Mesurer d'abord les latences, erreurs, quotas, coûts et tests de charge ×10 sur les services managés.
+
+À trois ans, extraire les seuls domaines dont la charge ou le rythme de livraison justifie un service autonome. Kubernetes reste une option conditionnelle à une équipe plateforme capable de l'exploiter.
+
+## 5. Trajectoire
+
+### À un an
+
+- Séparer comptes/profils, annonces, recherche, paiement/commandes et notifications.
+- Ajouter observabilité, sauvegardes, alertes et tests de charge ×10.
+- Étudier une extraction seulement après deux incidents majeurs sur un même domaine au cours d'un trimestre ou après une charge indépendante démontrée.
+
+### À trois ans
+
+- Cible possible : gateway, front, services autonomes et bases séparées selon les besoins.
+- Conserver le modulith tant qu'il respecte les objectifs avec un coût inférieur.
+- Évaluer Kubernetes seulement avec une équipe capacité à gérer mises à jour, sécurité, réseau et astreinte.
+
+## 6. Liens
+
+- [Architecture cible](Architecture-cible.md)
+- [ADR-0001 — Stack technique](adr/0001-stack-technique.md)
+- [ADR-0002 — Paiement](adr/0002-service-paiement.md)
+- [ADR-0003 — Infrastructure](adr/0003-infrastructure-kubernetes.md)
+- [ADR-0004 — Géolocalisation](adr/0004-geolocalisation.md)
+- [ADR-0005 — Architecture hexagonale](adr/0005-architecture-hexagonale.md)
+- [ADR-0006 — Sécurité et RGPD](adr/0006-donnees-personnelles-securite.md)
+- [ADR-0007 — Rendu](adr/0007-strategie-de-rendu.md)
